@@ -225,13 +225,16 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
                 System.exit(0);
                 break;
             case KeyEvent.VK_C:
-                if (!isAnimating) {
+                // if (!isAnimating) {
                     controlPoints.clear();
                     currentPoints.clear();
                     currentStep = 0;
+                    // animationTimer.start();
+                    isAnimating=false;
                     repaint();
-                }
+                    // }
                 break;
+                // }
         }
     }
 
