@@ -16,7 +16,7 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
 
     // Colors
     private static final Color CONTROL_POINT_COLOR = Color.RED;
-    private static final Color LINE_COLOR = Color.BLUE;
+    // private static final Color LINE_COLOR = Color.BLUE;
     private static final int POINT_RADIUS = 4;
 
     public ChaikinAlgorithm() {
@@ -66,11 +66,11 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
             // }
 
             if (!isAnimating) {
-                g2d.setColor(LINE_COLOR);
+                // g2d.setColor(LINE_COLOR);
                 for (int i = 0; i < controlPoints.size() - 1; i++) {
                     Point p1 = controlPoints.get(i);
                     Point p2 = controlPoints.get(i + 1);
-                    g2d.drawLine(p1.x, p1.y, p2.x, p2.y);
+                    // g2d.drawLine(p1.x, p1.y, p2.x, p2.y);
                 }
             }
 
@@ -85,7 +85,7 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
 
         // Draw current step points and lines (if animating)
         if (isAnimating && !currentPoints.isEmpty() && currentStep > 0) {
-            g2d.setColor(Color.BLACK);
+            // g2d.setColor(Color.BLACK);
 
             // Draw lines for current step
             for (int i = 0; i < currentPoints.size() - 1; i++) {
