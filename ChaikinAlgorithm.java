@@ -79,7 +79,7 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
 
         // Add first point
         newPoints.add(currentPoints.get(0));
-        if (currentStep != 0) {
+        if (currentStep != 0 && controlPoints.size() > 2) {
             // Apply Chaikin's algorithm
             for (int i = 0; i < currentPoints.size() - 1; i++) {
                 Point p0 = currentPoints.get(i);
