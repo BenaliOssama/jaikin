@@ -44,20 +44,15 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
         Graphics2D g2d = (Graphics2D) g;
 
         if (!controlPoints.isEmpty()) {
+
             for (Point p : controlPoints) {
                 g2d.drawOval(p.x - POINT_RADIUS, p.y - POINT_RADIUS,
                         POINT_RADIUS * 2, POINT_RADIUS * 2);
             }
-
         }
 
         // Draw current step points and lines (if animating)
         if (isAnimating && !currentPoints.isEmpty()) {
-            if (controlPoints.size() < 3) {
-                g2d.drawString("select more points to start animation! press C to start agian", 10,
-                        getHeight() - 30);
-                return;
-            }
             // Draw lines for current step
             for (int i = 0; i < currentPoints.size() - 1; i++) {
                 Point p1 = currentPoints.get(i);
@@ -178,19 +173,6 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
                 repaint();
                 break;
         }
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Chaikin's Algorithm Animation");
-            ChaikinAlgorithm panel = new ChaikinAlgorithm();
-
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.getContentPane().add(panel);
-            frame.pack();
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        });
     }
 
     // ChaikinAlgorithm.java:8: error: ChaikinAlgorithm is not abstract and does not
