@@ -14,8 +14,6 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
     private Timer animationTimer;
     private Point draggedPoint;
 
-    // Colors
-    private static final Color CONTROL_POINT_COLOR = Color.RED;
     private static final int POINT_RADIUS = 4;
 
     public ChaikinAlgorithm() {
@@ -147,6 +145,55 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
         }
     }
 
+
+
+    // MouseMotionListener implementations
+    @Override
+    public void mouseDragged(MouseEvent e) {
+        if (draggedPoint != null && !isAnimating) {
+            draggedPoint.setLocation(e.getPoint());
+            repaint();
+        }
+    }
+
+    
+    // KeyListener implementations
+    @Override
+    public void keyPressed(KeyEvent e) {
+        switch (e.getKeyCode()) {
+            case KeyEvent.VK_ENTER:
+            if (!isAnimating) {
+                startAnimation();
+            }
+            break;
+            case KeyEvent.VK_ESCAPE:
+            System.exit(0);
+            break;
+            case KeyEvent.VK_C:
+            controlPoints.clear();
+            currentPoints.clear();
+            currentStep = 0;
+            isAnimating=false;
+            repaint();
+            break;
+        }
+    }
+    
+    
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Chaikin's Algorithm Animation");
+            ChaikinAlgorithm panel = new ChaikinAlgorithm();
+            
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.getContentPane().add(panel);
+            frame.pack();
+            frame.setLocationRelativeTo(null);
+            frame.setVisible(true);
+        });
+    }
+
+
     @Override
     public void mouseReleased(MouseEvent e) {
         draggedPoint = null;
@@ -159,64 +206,14 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
     @Override
     public void mouseExited(MouseEvent e) {
     }
-
-    // MouseMotionListener implementations
-    @Override
-    public void mouseDragged(MouseEvent e) {
-        if (draggedPoint != null && !isAnimating) {
-            draggedPoint.setLocation(e.getPoint());
-            repaint();
-        }
-    }
-
     @Override
     public void mouseMoved(MouseEvent e) {
     }
-
-    // KeyListener implementations
-    @Override
-    public void keyPressed(KeyEvent e) {
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_ENTER:
-                if (!isAnimating) {
-                    startAnimation();
-                }
-                break;
-            case KeyEvent.VK_ESCAPE:
-                System.exit(0);
-                break;
-            case KeyEvent.VK_C:
-                // if (!isAnimating) {
-                    controlPoints.clear();
-                    currentPoints.clear();
-                    currentStep = 0;
-                    // animationTimer.start();
-                    isAnimating=false;
-                    repaint();
-                    // }
-                break;
-                // }
-        }
-    }
-
     @Override
     public void keyTyped(KeyEvent e) {
     }
-
+    
     @Override
     public void keyReleased(KeyEvent e) {
-    }
-
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Chaikin's Algorithm Animation");
-            ChaikinAlgorithm panel = new ChaikinAlgorithm();
-
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.getContentPane().add(panel);
-            frame.pack();
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        });
     }
 }
