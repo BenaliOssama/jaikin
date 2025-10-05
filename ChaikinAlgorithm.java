@@ -38,6 +38,7 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
         });
     }
 
+    // https://stackoverflow.com/questions/15544549/how-does-paintcomponent-work
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -69,6 +70,48 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
                 getHeight() - 10);
     }
 
+    private void nextStep() {
+        if (currentPoints.size() < 2) {
+            return;
+        }
+
+        List<Point> newPoints = new ArrayList<>();
+
+        // Add first point
+        newPoints.add(currentPoints.get(0));
+        if (currentStep != 0) {
+            // Apply Chaikin's algorithm
+            for (int i = 0; i < currentPoints.size() - 1; i++) {
+                Point p0 = currentPoints.get(i);
+                Point p1 = currentPoints.get(i + 1);
+
+                // Calculate new points: Q = 3/4 P0 + 1/4 P1, R = 1/4 P0 + 3/4 P1
+                Point q = new Point(
+                        (3 * p0.x + p1.x) / 4,
+                        (3 * p0.y + p1.y) / 4);
+
+                Point r = new Point(
+                        (p0.x + 3 * p1.x) / 4,
+                        (p0.y + 3 * p1.y) / 4);
+
+                newPoints.add(q);
+                newPoints.add(r);
+            }
+            
+            // Add last point
+            newPoints.add(currentPoints.get(currentPoints.size() - 1));
+            
+            currentPoints = newPoints;
+        }
+        currentStep++;
+
+        // Reset after 7 steps
+        if (currentStep >= 8) {
+            currentStep = 1;
+            currentPoints = new ArrayList<>(controlPoints);
+        }
+    }
+
     private void startAnimation() {
 
         if (controlPoints.size() < 2) {
@@ -79,47 +122,6 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
         currentStep = 0;
         isAnimating = true;
         animationTimer.start();
-    }
-
-    private void nextStep() {
-        if (currentPoints.size() < 2) {
-            return;
-        }
-
-        List<Point> newPoints = new ArrayList<>();
-
-        // Add first point
-        newPoints.add(currentPoints.get(0));
-
-        // Apply Chaikin's algorithm
-        for (int i = 0; i < currentPoints.size() - 1; i++) {
-            Point p0 = currentPoints.get(i);
-            Point p1 = currentPoints.get(i + 1);
-
-            // Calculate new points: Q = 3/4 P0 + 1/4 P1, R = 1/4 P0 + 3/4 P1
-            Point q = new Point(
-                    (3 * p0.x + p1.x) / 4,
-                    (3 * p0.y + p1.y) / 4);
-
-            Point r = new Point(
-                    (p0.x + 3 * p1.x) / 4,
-                    (p0.y + 3 * p1.y) / 4);
-
-            newPoints.add(q);
-            newPoints.add(r);
-        }
-
-        // Add last point
-        newPoints.add(currentPoints.get(currentPoints.size() - 1));
-
-        currentPoints = newPoints;
-        currentStep++;
-
-        // Reset after 7 steps
-        if (currentStep >= 7) {
-            currentStep = 0;
-            currentPoints = new ArrayList<>(controlPoints);
-        }
     }
 
     // MouseListener implementations
