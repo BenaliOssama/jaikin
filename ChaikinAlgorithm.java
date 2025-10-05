@@ -97,10 +97,10 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
                 newPoints.add(q);
                 newPoints.add(r);
             }
-            
+
             // Add last point
             newPoints.add(currentPoints.get(currentPoints.size() - 1));
-            
+
             currentPoints = newPoints;
         }
         currentStep++;
@@ -127,22 +127,39 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
     // MouseListener implementations
     @Override
     public void mouseClicked(MouseEvent e) {
-        if (e.getButton() == MouseEvent.BUTTON1 && !isAnimating) {
-            controlPoints.add(e.getPoint());
-            repaint();
-        }
+        // if (e.getButton() == MouseEvent.BUTTON1 && !isAnimating) {
+        // controlPoints.add(e.getPoint());
+        // repaint();
+        // }
     }
+
+    // @Override
+    // public void mousePressed(MouseEvent e) {
+    // if (e.getButton() == MouseEvent.BUTTON1 && !isAnimating) {
+    // // Check if clicking on existing point for dragging
+    // for (Point p : controlPoints) {
+    // if (e.getPoint().distance(p) <= POINT_RADIUS * 2) {
+    // draggedPoint = p;
+    // break;
+    // }
+    // }
+    // }
+    // }
 
     @Override
     public void mousePressed(MouseEvent e) {
         if (e.getButton() == MouseEvent.BUTTON1 && !isAnimating) {
-            // Check if clicking on existing point for dragging
+            // Check if clicking on an existing point for dragging
             for (Point p : controlPoints) {
                 if (e.getPoint().distance(p) <= POINT_RADIUS * 2) {
                     draggedPoint = p;
-                    break;
+                    return; // we're dragging, not adding
                 }
             }
+
+            // If not dragging, add a new point immediately
+            controlPoints.add(e.getPoint());
+            repaint();
         }
     }
 
