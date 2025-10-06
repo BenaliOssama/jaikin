@@ -148,7 +148,7 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
 
     @Override
     public void mousePressed(MouseEvent e) {
-        if (e.getButton() == MouseEvent.BUTTON1 && !isAnimating) {
+        if (e.getButton() == MouseEvent.BUTTON1) {
             // Check if clicking on an existing point for dragging
             for (Point p : controlPoints) {
                 if (e.getPoint().distance(p) <= POINT_RADIUS * 2) {
@@ -156,9 +156,9 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
                     return; // we're dragging, not adding
                 }
             }
-
-            // If not dragging, add a new point immediately
-            controlPoints.add(e.getPoint());
+            if (!isAnimating)
+                // If not dragging, add a new point immediately
+                controlPoints.add(e.getPoint());
             repaint();
         }
     }
@@ -166,9 +166,15 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
     // MouseMotionListener implementations
     @Override
     public void mouseDragged(MouseEvent e) {
-        if (draggedPoint != null && !isAnimating) {
+        if (draggedPoint != null) {
             draggedPoint.setLocation(e.getPoint());
             repaint();
+            if (isAnimating) {
+                currentPoints.clear();
+                currentStep = 0;
+                isAnimating = false;
+                startAnimation();
+            }
         }
     }
 
