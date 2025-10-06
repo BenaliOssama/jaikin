@@ -13,6 +13,7 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
     private boolean isAnimating;
     private Timer animationTimer;
     private Point draggedPoint;
+    private boolean warning;
 
     private static final int POINT_RADIUS = 4;
 
@@ -21,6 +22,7 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
         currentPoints = new ArrayList<>();
         currentStep = 0;
         isAnimating = false;
+        warning = false;
 
         setPreferredSize(new Dimension(800, 600));
         setBackground(Color.WHITE);
@@ -50,6 +52,10 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
                 g2d.drawOval(p.x - POINT_RADIUS, p.y - POINT_RADIUS,
                         POINT_RADIUS * 2, POINT_RADIUS * 2);
             }
+        }
+        if (warning) {
+            g2d.drawString("lift click to add point, more than 2 points run animation", 10,
+                    getHeight() - 30);
         }
 
         // Draw current step points and lines (if animating)
@@ -115,6 +121,9 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
     private void startAnimation() {
 
         if (controlPoints.size() < 2) {
+            if (controlPoints.isEmpty())
+                warning = true;
+                repaint();
             return;
         }
 
@@ -157,8 +166,9 @@ public class ChaikinAlgorithm extends JPanel implements MouseListener, MouseMoti
                 }
             }
             if (!isAnimating)
-                // If not dragging, add a new point immediately
-                controlPoints.add(e.getPoint());
+                warning = false;
+            // If not dragging, add a new point immediately
+            controlPoints.add(e.getPoint());
             repaint();
         }
     }
